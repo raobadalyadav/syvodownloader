@@ -8,7 +8,7 @@ const SYSTEM_SPECS: [string, string][] = [
 ]
 
 const IN_THE_BOX: [string, string][] = [
-  ['Syvo Downloader', '1.0.0'],
+  ['Syvo Downloader', '1.1.0'],
   ['yt-dlp', 'bundled'],
   ['FFmpeg', 'bundled, essentials'],
   ['Electron', '38'],

@@ -6,7 +6,8 @@ export function Header() {
     <div className="wrap topbar">
       <div className="brand"><span className="dot" />Syvo Downloader</div>
       <nav>
-        <a href="#how">How it works</a>
+        <a href="/">Home</a>
+        <a href="/download">Download</a>
         <a href="#features">Features</a>
         <a href="#requirements">Requirements</a>
         <a href="#usage">Usage</a>

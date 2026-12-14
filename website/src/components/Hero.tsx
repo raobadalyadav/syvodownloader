@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { DOWNLOAD_LINUX_APPIMAGE, DOWNLOAD_LINUX_DEB, DOWNLOAD_MAC_ZIP, DOWNLOAD_WIN_INSTALLER, DOWNLOAD_WIN_PORTABLE, REPO } from '../constants'
+import { DOWNLOAD_WIN_INSTALLER, DOWNLOAD_WIN_PORTABLE, DOWNLOAD_LINUX_APPIMAGE, DOWNLOAD_LINUX_DEB, DOWNLOAD_MAC_ZIP, REPO } from '../constants'
 
 type Platform = 'win' | 'mac' | 'linux'
 
@@ -11,9 +11,9 @@ function detectPlatform(): Platform {
 }
 
 const PRIMARY_CTA: Record<Platform, { label: string; href: string; note: string }> = {
-  win: { label: '↓ Download for Windows', href: DOWNLOAD_WIN_INSTALLER, note: 'Installer · .exe' },
-  mac: { label: '↓ Download for macOS', href: DOWNLOAD_MAC_ZIP, note: 'Apple Silicon & Intel · .zip' },
-  linux: { label: '↓ Download for Linux', href: DOWNLOAD_LINUX_APPIMAGE, note: 'AppImage · no install needed' },
+  win: { label: 'Download for Windows', href: DOWNLOAD_WIN_INSTALLER, note: 'Installer · .exe' },
+  mac: { label: 'Download for macOS', href: DOWNLOAD_MAC_ZIP, note: 'Apple Silicon & Intel · .zip' },
+  linux: { label: 'Download for Linux', href: DOWNLOAD_LINUX_APPIMAGE, note: 'AppImage · no install needed' },
 }
 
 export function Hero() {
@@ -24,27 +24,29 @@ export function Hero() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div>
-          <h1>Paste a link.<br />Get the <span className="accent">file.</span></h1>
+          <h1><span className="accent">Download</span> videos from anywhere</h1>
           <p className="lede">
-            A local-first desktop downloader for YouTube, Instagram, Facebook, and the 1,800+ other sites{' '}
-            <code>yt-dlp</code> understands. Queue, quality picker with size estimates, subtitles, playlists —
-            no account, no server, no cloud copy of your media.
+            A desktop app for downloading videos from YouTube, Instagram, Facebook, and 1,800+ other sites.
           </p>
+
           <div className="cta-row">
-            <a className="btn btn-primary" href={primary.href}>{primary.label}</a>
+            <a className="btn btn-primary" href="/download">{primary.label}</a>
           </div>
-          <div className="cta-note">v1.1.0 · {primary.note} · yt-dlp &amp; ffmpeg bundled</div>
+          <div className="cta-note">
+            v1.1.0 · {primary.note} · yt-dlp &amp; ffmpeg bundled
+          </div>
 
           <div className="platform-row">
+            <span>Running on: </span>
             <a href={DOWNLOAD_WIN_PORTABLE} className={platform === 'win' ? 'plink current' : 'plink'}>Windows (portable)</a>
-            <span className="plink-sep">·</span>
+            <span className="separator">·</span>
             <a href={DOWNLOAD_MAC_ZIP} className={platform === 'mac' ? 'plink current' : 'plink'}>macOS</a>
-            <span className="plink-sep">·</span>
+            <span className="separator">·</span>
             <a href={DOWNLOAD_LINUX_APPIMAGE} className={platform === 'linux' ? 'plink current' : 'plink'}>Linux (AppImage)</a>
-            <span className="plink-sep">·</span>
+            <span className="separator">·</span>
             <a href={DOWNLOAD_LINUX_DEB} className="plink">.deb</a>
-            <span className="plink-sep">·</span>
-            <a href={REPO} target="_blank" rel="noopener noreferrer" className="plink">source</a>
+            <span className="separator">·</span>
+            <a href={REPO} target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </div>
 
